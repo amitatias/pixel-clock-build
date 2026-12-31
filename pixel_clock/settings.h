@@ -6,4 +6,4 @@
 #define WEATHER_LON "34.78"
 
 // The computer that runs brain/server.py (calendar + Spotify). Not using it? Leave as is.
-#define BRAIN_HOST "http://your-mac.local:8765"
+#define BRAIN_HOST "http://your-computer.local:8765"

@@ -445,7 +445,7 @@ void trackWifi() {
   if (up) wifiLostAt = 0;
   else if (!wifiLostAt) wifiLostAt = millis() | 1;  // | 1: never store 0, 0 means "up"
 }
-// ===== Calendar: next event from the brain (Mac mini) =====
+// ===== Calendar: next event from the brain =====
 const char* BRAIN_URL = BRAIN_HOST "/next";
 const unsigned long EVENT_EVERY = 60000;    // ① ask once a minute (the clock counts minutes itself)
 const unsigned long EVENT_STALE = 900000;   // 15 min of silence → hide the event
@@ -846,7 +846,7 @@ void drawWeather() {
   display->write(248);  // ° sign
 }
 
-// ===== Spotify: what's playing, from the brain (Mac mini) =====
+// ===== Spotify: what's playing, from the brain =====
 // The brain talks to Spotify (tokens stay on the Mac); the clock only asks "what's playing?" every 5 s.
 // Home, bottom zone: rain alert > Spotify > weather. Own screen: song, album, progress bar, Volt = pause/play.
 const char* SPOTIFY_URL = BRAIN_HOST "/spotify";

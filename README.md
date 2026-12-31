@@ -88,10 +88,10 @@ Screens are a ring: **Home → Time budget → Spotify → Home**.
 
 ---
 
-## The brain (a Mac on your network)
+## The brain (any computer with Python, optional)
 
 The ESP32 cannot read a private calendar or talk to Spotify's OAuth, so a small Python server
-on a Mac on the same network does it for the clock. The clock asks it over plain HTTP:
+on a computer that stays on, on the same network, does it for the clock. The clock asks it over plain HTTP:
 
 | Endpoint | Used for |
 |---|---|
@@ -99,7 +99,8 @@ on a Mac on the same network does it for the clock. The clock asks it over plain
 | `GET /spotify` | What is playing now (cached 3 s) |
 | `POST /spotify/toggle` | Pause / play |
 
-Set your Mac's address in `BRAIN_HOST` (`pixel_clock/settings.h`), e.g. `http://your-mac.local:8765`.
+Any computer that runs Python 3 works: Mac, Linux, Raspberry Pi or Windows. Mine is a Mac mini.
+Set its address in `BRAIN_HOST` (`pixel_clock/settings.h`), e.g. `http://192.168.1.50:8765` or `http://your-computer.local:8765`.
 If the brain is down, the clock keeps working: the event row and Spotify just stay hidden.
 
 ### Secrets stay out of the repo
@@ -134,7 +135,12 @@ python3 -m venv .venv
 .venv/bin/python server.py            # then open http://localhost:8765/next
 ```
 
-### Run it forever with launchd
+### Keep it running
+
+On Windows the commands above use `.venv\Scripts\python` instead of `.venv/bin/python`.
+To start the server by itself, use what your system has: a `systemd` service on Linux and Raspberry Pi, Task Scheduler on Windows, or `launchd` on a Mac, as below.
+
+**Mac (launchd)**
 
 `brain/com.mtca.brain.plist` starts the server at login and restarts it if it crashes.
 Replace `YOUR-NAME` in its paths with your Mac user name, and fix the folder if your clone lives elsewhere.
@@ -197,7 +203,7 @@ pixel_clock/              the Arduino sketch
   boot.h                  boot animation
   icons.h, icons_v2.h     weather + moon animations (drawn in Piskel)
   calendar.h, hourglass.h, spotify_icon.h   small icons
-brain/                    Python server for a Mac (calendar + Spotify)
+brain/                    Python server for calendar + Spotify (optional)
 enclosure/                STL files for the case
 ```
 

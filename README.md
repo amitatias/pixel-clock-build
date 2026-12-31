@@ -203,4 +203,4 @@ enclosure/                STL files for the case
 
 ---
 
-Made by Amit Atias · [madebyunlike.com](https://madebyunlike.com)
+Made by Amit Atias · [madebyunlike.com](https://madebyunlike.com) · [MIT license](LICENSE)

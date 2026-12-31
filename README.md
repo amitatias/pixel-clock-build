@@ -155,9 +155,13 @@ After you pull new brain code: `launchctl kickstart -k gui/$(id -u)/com.mtca.bra
 2. Libraries (Library Manager):
    - *ESP32 HUB75 LED MATRIX PANEL DMA Display* (mrfaptastic) + *Adafruit GFX Library*
    - *ArduinoJson*
+   Known to work: ESP32 package 3.3.12, HUB75 DMA Display 3.1.3, Adafruit GFX 2.0.1 (BusIO 1.17.4), ArduinoJson 7.4.3.
+
+   *Tools → Partition Scheme*: *Minimal SPIFFS (1.9MB APP with OTA)*.
 3. In the `pixel_clock` folder, copy `secrets.example.h` to `secrets.h` and fill in your WiFi and an OTA password.
 4. Set your location in `settings.h`.
 5. Open `pixel_clock/pixel_clock.ino` and upload over USB.
+   Never connect USB and VIN at the same time: unplug the VIN wire first.
 6. Later uploads can go over WiFi: *Tools → Port → pixelclock* (OTA, asks for the OTA password).
 
 Not in Israel? Also change `TZ_ISRAEL` in the sketch and `TZ` in `brain/next_event.py`.
